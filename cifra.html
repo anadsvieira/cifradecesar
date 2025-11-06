@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="cifracesar/img/cifra.png">
+  <title>Cifra de César</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 550px;
+      max-width: 90%;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      
+      color: #444;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    textarea {
+      resize: none;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    button {
+      background-color: #af4caa;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    button:hover {
+      background-color: #923d8f;
+    }
+
+    #resultado {
+      background: #f7f7f7;
+      color: #222;
+      font-weight: bold;
+      margin-top: 10px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cifra de César </h1>
+
+    <label for="texto">Texto:</label>
+    <textarea id="texto" rows="3" placeholder="Digite sua frase aqui..."></textarea>
+
+    <label for="chave">Deslocamento:</label>
+    <input type="number" id="chave" value="3" min="0" max="25">
+
+    <label for="acao">Ação:</label>
+    <select id="acao">
+      <option value="codificar">Codificar</option>
+      <option value="decodificar">Decodificar</option>
+    </select>
+
+    <button onclick="executar()">Executar</button>
+
+    <label for="resultado">Resultado:</label>
+    <textarea id="resultado" rows="3" readonly></textarea>
+  </div>
+
+  <script>
+    function cifraDeCesar(texto, deslocamento, decodificar = false) {
+      if (decodificar) deslocamento = (26 - deslocamento) % 26;
+      let resultado = '';
+
+      for (let i = 0; i < texto.length; i++) {
+        let c = texto[i];
+        if (c.match(/[a-z]/)) {
+          let code = ((c.charCodeAt(0) - 97 + deslocamento) % 26) + 97;
+          resultado += String.fromCharCode(code);
+        } else if (c.match(/[A-Z]/)) {
+          let code = ((c.charCodeAt(0) - 65 + deslocamento) % 26) + 65;
+          resultado += String.fromCharCode(code);
+        } else {
+          resultado += c;
+        }
+      }
+      return resultado;
+    }
+
+    function executar() {
+      const texto = document.getElementById("texto").value;
+      const chave = parseInt(document.getElementById("chave").value);
+      const acao = document.getElementById("acao").value;
+      const decodificar = acao === "decodificar";
+
+      const resultado = cifraDeCesar(texto, chave, decodificar);
+      document.getElementById("resultado").value = resultado;
+    }
+  </script>
+</body>
+</html>
